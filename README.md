@@ -48,6 +48,10 @@ Tool-call receipts are ES256K-signed; receipt fields in MCP tool results (tool, 
 - 📖 Catalog: [tooloracle.io/catalog](https://tooloracle.io/catalog)
 - 💰 Pricing: x402-v2 USDC on Base for six endpoints ($0.005–$19.99), listed at [tooloracle.io/.well-known/x402](https://tooloracle.io/.well-known/x402); all other tools free or on hold
 
+### Related research
+
+[MORPH LIFE](https://github.com/feedoracle/morph-life) — an experimental, non-commercial research observatory by FeedOracle Technologies (read-only, no tools): https://world.agentnomos.network/
+
 ### Built in Germany 🇩🇪
 
 [tooloracle.io](https://tooloracle.io) · [Catalog](https://tooloracle.io/catalog) · [Blog](https://tooloracle.io/blog/)
