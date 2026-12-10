@@ -1,48 +1,52 @@
 ## AI Agent Tool Infrastructure
 
-**86 self-hosted MCP servers · 989 tools · 7 categories**
+**MCP route prefixes · 7 categories · tools classed FREE / PAID / HOLD**
 
-The largest independently operated MCP server infrastructure. Every server self-hosted, tested, and monetized via x402 USDC micropayments.
+Every server self-hosted. Paid access is limited to six x402-v2 endpoints (USDC on Base) listed at https://tooloracle.io/.well-known/x402; all other tools are free or on hold.
 
 ### For AI Agents
 
 Your agent needs tools? Connect via MCP:
 
 ```json
-{"mcpServers":{"tooloracle":{"url":"https://tooloracle.io/mcp/"}}}
+{"mcpServers":{"tooloracle":{"url":"https://tooloracle.io/compliance/mcp/"}}}
 ```
+
+Main endpoint: ComplianceOracle: 33 tools, 6 FREE / 6 PAID (the six x402-v2 products) / 21 HOLD; class per tool in `tools/list`. HOLD tools answer `tool_unavailable`.
 
 ### What's here
 
-| Category | Servers | Tools | Examples |
-|----------|---------|-------|----------|
-| **Compliance & Regulation** | 34 | 456 | AmpelOracle, MiCAOracle, AMLOracle, DORAOracle |
-| **Blockchain & DeFi** | 14 | 127 | SolanaOracle, ArbitrumOracle, TONOracle (13 chains) |
-| **Finance & Markets** | 10 | 116 | MacroOracle, CarbonOracle, ISO20022Oracle |
-| **Business Intelligence** | 10 | 97 | RankOracle, ShopOracle, LegalTechOracle |
-| **Travel & Lifestyle** | 8 | 79 | FlightOracle, HotelOracle, NewsOracle |
-| **Trust & Agent Infra** | 6 | 66 | AgentGuard, MemoryOracle, SchedulerOracle |
-| **Payment & Settlement** | 4 | 48 | CBDCOracle, PSD2Oracle, SettlementOracle |
+| Category | Examples |
+|----------|----------|
+| **Compliance & Regulation** | AmpelOracle, MiCAOracle, AMLOracle, DORAOracle |
+| **Blockchain & DeFi** | SolanaOracle, ArbitrumOracle, TONOracle (13 chains) |
+| **Finance & Markets** | MacroOracle, CarbonOracle, ISO20022Oracle |
+| **Business Intelligence** | RankOracle, ShopOracle, LegalTechOracle |
+| **Travel & Lifestyle** | FlightOracle, HotelOracle, NewsOracle |
+| **Trust & Agent Infra** | AgentGuard, MemoryOracle, SchedulerOracle |
+| **Payment & Settlement** | CBDCOracle, PSD2Oracle, SettlementOracle |
+
+Status 2026-12-10: many route prefixes are on hold (tools answer `tool_unavailable`), including all Travel & Lifestyle and Business Intelligence servers and most Compliance & Regulation servers (e.g. DORA, AML, ESMA, EU Law, RegWatch); AgentGuard and MemoryOracle are retired. Current classes per tool: https://tooloracle.io/.well-known/x402.json
 
 ### Agent Trust Runtime
 
 Not just tools — a complete trust infrastructure for autonomous agents:
 
 ```
-AgentGuard        → Identity, Policy, Kill-Switch (20 tools)
-AmpelOracle       → Traffic-light trust scoring (46 tools)
-DetectiveOracle   → Fraud detection, anomaly analysis (5 tools)
-SupportOracle     → Self-healing, diagnostics, onboarding (8 tools)
+AgentGuard        → Identity, Policy, Kill-Switch (retired)
+AmpelOracle       → Traffic-light trust scoring
+DetectiveOracle   → Fraud detection, anomaly analysis
+SupportOracle     → Self-healing, diagnostics, onboarding
 Trust Passport    → Signed agent reputation document
 ```
 
-Every response ES256K-signed. Evidence blockchain-anchored (Polygon + XRPL).
+Tool-call receipts are ES256K-signed; receipt fields in MCP tool results (tool, input hash, time) are ES256K-signed but do not currently bind the returned output; only the x402-v2 payment receipt (`x-t82-receipt`) binds the delivered response bytes.
 
 ### Discovery
 
 - 🔍 Agent Card: [tooloracle.io/.well-known/agent.json](https://tooloracle.io/.well-known/agent.json)
 - 📖 Catalog: [tooloracle.io/catalog](https://tooloracle.io/catalog)
-- 💰 Pricing: x402 USDC micropayments ($0.01/unit) — many tools free
+- 💰 Pricing: x402-v2 USDC on Base for six endpoints ($0.005–$19.99), listed at [tooloracle.io/.well-known/x402](https://tooloracle.io/.well-known/x402); all other tools free or on hold
 
 ### Built in Germany 🇩🇪
 
